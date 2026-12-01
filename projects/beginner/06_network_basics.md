@@ -1,7 +1,7 @@
 ---
 title: Network Diagnostics
 description: Create a comprehensive network diagnostic toolkit to understand connectivity concepts
-tags: [beginner, network, bash, diagnostics, troubleshooting]
+tags: [build, network, bash, diagnostics, troubleshooting]
 ---
 
 ## Learning Objectives
@@ -11,6 +11,11 @@ tags: [beginner, network, bash, diagnostics, troubleshooting]
 - Develop skills in network performance analysis
 - Interpret diagnostic tool outputs
 - Create reusable network troubleshooting scripts
+
+## Prerequisites
+
+- Tasks 02 and 03
+- Permission to test the targets you choose
 
 ## Requirements
 
@@ -46,20 +51,27 @@ You are required to write a script `network-diagnostics.sh` that accepts a hostn
    - Save results to a structured log file
    - Recommend potential solutions for identified issues
 
-### Stretch Goals
+## Automate and Verify
+
+- **What can be automated?** Running the diagnostics on a schedule and keeping the logs, so you can see when a problem started.
+- **How do you verify the result?** Test your script against known cases: a reachable host, a closed port, and a domain that does not exist. Confirm it reports each one correctly, and compare its answers with `dig` and `ping` run by hand.
+- **What must stay under human control?** Where you point it. Only test hosts and networks you own or are authorized to test. Port probing of other people's systems can be illegal.
+
+## Stretch Goals
 
 - Add TLS/SSL certificate verification for HTTPS endpoints
 - Implement parallel testing for faster results
 - Add MTU discovery and path MTU testing
 - Create ASCII visualizations of test results
 
-### Deliverables
+## Deliverables
 
 - `network-diagnostics.sh` script
 - Sample outputs for different test scenarios
 - Documentation covering usage, result interpretation, and troubleshooting recommendations
+- A short written answer to the Automate and Verify questions
 
-### References
+## References
 
 - [Linux Networking Commands](https://www.tecmint.com/linux-networking-commands/)
 - [DNS Concepts - Cloudflare](https://www.cloudflare.com/learning/dns/what-is-dns/)
