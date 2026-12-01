@@ -1,7 +1,7 @@
 ---
 title: Linux Basics
 description: Master essential Linux commands and filesystem operations through hands-on scripting
-tags: [beginner, linux, bash, filesystem]
+tags: [build, linux, bash, filesystem]
 ---
 
 ## Learning Objectives
@@ -11,6 +11,11 @@ tags: [beginner, linux, bash, filesystem]
 - Create and execute Bash scripts for automation
 - Implement proper file organization practices
 - Document system operations effectively
+
+## Prerequisites
+
+- Task 01
+- A Linux system you can break safely: a local virtual machine, WSL2, or a cloud free-tier server. No prior terminal experience is required
 
 ## Requirements
 
@@ -53,20 +58,27 @@ You are required to create a Bash script `linux-basics.sh` that demonstrates cor
    - Document each major section
    - Include usage examples
 
-### Stretch Goals
+## Automate and Verify
+
+- **What can be automated?** The script is itself automation of commands you would otherwise type by hand.
+- **How do you verify the result?** Check the script with `bash -n` and a linter such as `shellcheck`, and run it in a throwaway directory first. Compare what it did with what you expected, command by command.
+- **What must stay under human control?** Anything destructive or privileged. Do not run a command with `sudo` or `rm -r` that you cannot explain, whether you wrote it or a tool suggested it.
+
+## Stretch Goals
 
 - Implement logging: append all actions and timestamps to a log file
 - Add error handling for operations that might fail
 - Create a simple interactive menu
 - Add compression and archiving (`tar`, `gzip`)
 
-### Deliverables
+## Deliverables
 
 - `linux-basics.sh` implementing all required operations
 - Example output from a real execution
 - Documentation explaining each command and its purpose
+- A short written answer to the Automate and Verify questions
 
-### References
+## References
 
 - [Linux Command Line Basics - Ubuntu](https://ubuntu.com/tutorials/command-line-for-beginners)
 - [Linux Filesystem Hierarchy Standard](https://tldp.org/LDP/Linux-Filesystem-Hierarchy/html/)
@@ -76,4 +88,4 @@ You are required to create a Bash script `linux-basics.sh` that demonstrates cor
 
 ---
 
-Once you complete this task you will navigate the Linux filesystem confidently and automate routine operations via shell script - the daily environment of every DevOps engineer.
+Once you complete this task you will navigate the Linux filesystem confidently and automate routine operations via shell script - the daily environment of anyone who operates servers.
