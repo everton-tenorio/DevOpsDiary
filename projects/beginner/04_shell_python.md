@@ -1,7 +1,7 @@
 ---
 title: Shell and Python Automation
 description: Combine shell scripting and Python to automate system setup and file processing tasks
-tags: [beginner, automation, shell, python, scripting]
+tags: [build, automation, shell, python, scripting]
 ---
 
 ## Learning Objectives
@@ -12,13 +12,18 @@ tags: [beginner, automation, shell, python, scripting]
 - Implement proper script parameter handling
 - Create maintainable and well-documented automation code
 
+## Prerequisites
+
+- Tasks 02 and 03
+- Python 3 installed
+
 ## Requirements
 
 You are required to write two interconnected scripts:
 
 1. **Bash Script: `setup-environment.sh`**
-   - Detect the operating system (Debian/Ubuntu, RHEL/CentOS)
-   - Update package lists (`apt update`, `yum update`)
+   - Detect the operating system (Debian/Ubuntu, and RHEL-family systems such as RHEL, Rocky Linux, AlmaLinux, or Fedora)
+   - Update package lists (`apt update`; `dnf` on RHEL-family systems, where `yum` is an alias for `dnf` on current releases)
    - Install required packages: `curl`, `wget`, `htop`, `vim`, `python3`, `python3-pip`
    - Create a project directory structure:
      ```
@@ -45,21 +50,28 @@ You are required to write two interconnected scripts:
    - The Bash script copies `line_counter.py` to the `scripts/` directory
    - Add test files to `data/` for demonstration
 
-### Stretch Goals
+## Automate and Verify
+
+- **What can be automated?** Environment setup and file processing: that is the point of both scripts.
+- **How do you verify the result?** Run `setup-environment.sh` twice and confirm the second run changes nothing and reports no errors (idempotency). Compare `line_counter.py` output with `wc` on the same files. Lint the shell script and test the Python script with sample files, including an empty file and a missing one.
+- **What must stay under human control?** Package installation on machines that are not disposable. Generated setup scripts often assume one distribution or skip error handling: test failure paths, not only the happy path.
+
+## Stretch Goals
 
 - Add a configuration file for customizable settings
 - Implement file type detection with specialized counting per language
 - Add multithreading for processing multiple files concurrently
 - Create a simple Flask web interface to view results
 
-### Deliverables
+## Deliverables
 
 - `setup-environment.sh` and `line_counter.py`
 - Sample input files for testing
 - Example output reports in text, CSV, and JSON formats
 - Documentation covering usage, parameters, examples, and troubleshooting
+- A short written answer to the Automate and Verify questions
 
-### References
+## References
 
 - [Bash Scripting Tutorial](https://linuxconfig.org/bash-scripting-tutorial-for-beginners)
 - [Python Argparse Tutorial](https://docs.python.org/3/howto/argparse.html)
